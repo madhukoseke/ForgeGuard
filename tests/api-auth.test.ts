@@ -6,6 +6,7 @@ import {
   requireOperator,
   requireOperatorToken,
 } from "../lib/api-auth";
+import { setEnv } from "./test-env";
 
 function req(headers: Record<string, string> = {}): NextRequest {
   return new NextRequest("http://localhost/api/actions", { headers });
@@ -37,7 +38,7 @@ describe("requireOperatorToken", () => {
     delete process.env.FORGEGUARD_OPERATOR_TOKEN;
     delete process.env.FORGEGUARD_OPERATORS;
     delete process.env.VERCEL;
-    process.env.NODE_ENV = "test";
+    setEnv("NODE_ENV", "test");
     assert.equal(requireOperatorToken(req()), null);
     const auth = authenticateOperator(req());
     assert.equal(auth.ok, true);

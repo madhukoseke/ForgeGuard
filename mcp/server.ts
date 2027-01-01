@@ -99,7 +99,7 @@ function summarizeAction(action: {
   rationale: string | null;
   safer_alternative: string | null;
   blast_radius: string | null;
-  transport: string | null;
+  transport?: string | null;
 }) {
   return {
     action_id: action.id,
