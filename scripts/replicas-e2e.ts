@@ -15,7 +15,8 @@ function assert(cond: unknown, msg: string): asserts cond {
 
 function startServer(): Promise<ChildProcess> {
   return new Promise((resolve, reject) => {
-    const child = spawn("npx", ["next", "dev", "-p", PORT], {
+    // Run Next directly: through npx, SIGTERM can leave the server running.
+    const child = spawn("node_modules/.bin/next", ["dev", "-p", PORT], {
       cwd: process.cwd(),
       env: {
         ...process.env,
