@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test, afterEach } from "node:test";
 import { isProduction, isStrictConfig } from "../lib/production";
+import { setEnv } from "./test-env";
 
 const ORIG = {
   FORGEGUARD_STRICT_CONFIG: process.env.FORGEGUARD_STRICT_CONFIG,
@@ -25,20 +26,20 @@ test("isStrictConfig recognizes truthy values", () => {
 test("isStrictConfig is false when unset outside production", () => {
   delete process.env.FORGEGUARD_STRICT_CONFIG;
   delete process.env.VERCEL;
-  process.env.NODE_ENV = "test";
+  setEnv("NODE_ENV", "test");
   assert.equal(isProduction(), false);
   assert.equal(isStrictConfig(), false);
 });
 
 test("isStrictConfig defaults on in production", () => {
   delete process.env.FORGEGUARD_STRICT_CONFIG;
-  process.env.NODE_ENV = "production";
+  setEnv("NODE_ENV", "production");
   delete process.env.VERCEL;
   assert.equal(isStrictConfig(), true);
 });
 
 test("isStrictConfig can opt out in production with =0", () => {
-  process.env.NODE_ENV = "production";
+  setEnv("NODE_ENV", "production");
   process.env.FORGEGUARD_STRICT_CONFIG = "0";
   assert.equal(isStrictConfig(), false);
 });

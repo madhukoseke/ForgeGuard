@@ -45,7 +45,8 @@ async function waitForServer(url: string, timeoutMs = 90_000) {
 
 function startSimulatedDevServer(): Promise<ChildProcess> {
   return new Promise((resolve, reject) => {
-    const child = spawn("npx", ["next", "dev", "-p", E2E_PORT], {
+    // Run Next directly: through npx, SIGTERM can leave the server running.
+    const child = spawn("node_modules/.bin/next", ["dev", "-p", E2E_PORT], {
       cwd: process.cwd(),
       env: {
         ...process.env,

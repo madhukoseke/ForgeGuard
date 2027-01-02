@@ -36,6 +36,8 @@ jobs:
         run: npm test
 
       - name: Test coverage
+        # --test-coverage-include does not exist on Node 20
+        if: matrix.node-version != 20
         run: npm run test:coverage
 
       - name: Build
